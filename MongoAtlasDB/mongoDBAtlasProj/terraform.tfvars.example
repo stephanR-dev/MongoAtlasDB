@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and replace the example values.
+# These are fictional documentation-only identifiers and addresses.
+atlas_org_id       = "0123456789abcdef01234567"
+project_name       = "mongodb-atlas-lab"
+cluster_name       = "portfolio-cluster"
+atlas_region       = "EU_CENTRAL_1"
+allowed_ipv4_cidrs = ["203.0.113.42/32"]
+database_name      = "portfolio_demo"
+database_username  = "portfolio_app"
+
+# Set TF_VAR_database_password in your shell. Do not write real passwords here.
+database_password_version = 1

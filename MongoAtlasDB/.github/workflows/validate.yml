@@ -1,0 +1,37 @@
+name: Validate Infrastructure
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mongoDBAtlasProj
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+          terraform_wrapper: false
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+      - name: Initialize without a backend
+        run: terraform init -backend=false -input=false
+      - name: Validate provider schema
+        run: terraform validate -no-color
+      - name: Test infrastructure with mock provider
+        run: terraform test -no-color
+      - name: Check shell and JavaScript syntax
+        run: |
+          bash -n init_db.sh
+          node --check seed_db.js
+      - name: Test database initialization offline
+        run: node --test tests/seed_db.test.cjs
